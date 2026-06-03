@@ -1,0 +1,73 @@
+body {
+    background: #ffc0cb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Caixa principal */
+.calculadora {
+    background: #ffb6d9;
+    padding: 20px;
+    border-radius: 30px;
+    width: 280px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Topo */
+.topo {
+    text-align: center;
+    font-weight: bold;
+    color: #ff4da6;
+    margin-bottom: 10px;
+}
+
+/* Display */
+#display {
+    width: 100%;
+    height: 60px;
+    border: none;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    font-size: 24px;
+    text-align: right;
+    padding: 10px;
+    background: #eee;
+}
+
+/* Grid */
+.botoes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* Botões padrão (números estilo branco) */
+button {
+    height: 55px;
+    border: none;
+    border-radius: 15px;
+    font-size: 18px;
+    cursor: pointer;
+    background: white;
+}
+
+/* Botões rosa coração */
+.coracao {
+    background: #ff69b4;
+    color: white;
+    border-radius: 50px;
+}
+
+/* Botão igual grande lateral */
+.igual {
+    grid-row: span 2;
+    background: #ff4da6;
+    color: white;
+}
+
+/* Zero maior */
+.zero {
+    grid-column: span 2;
+}
