@@ -1,0 +1,49 @@
+<script>
+    let nome = "Manups"
+    let cidade = "Jerusalem"
+    let curso = "Administração"
+
+    console.log(nome.length)
+    console.log(nome.toUpperCase())
+    console.log(nome.toLowerCase())
+
+    let email = "manups.eu@gmail.com"
+
+    console.log(email.includes("@"))
+    console.log(email.startsWith("manups"))
+    console.log(email.endsWith(".com"))
+
+   
+    console.log(cidade.replace("Jeru", "Nova "))
+
+   
+   let frase = "O gato dorme. O gato brinca. O gato corre."
+console.log(frase.replaceAll("gato", "cachorro"))
+
+   
+    let partesEmail = email.split("@")
+    console.log(partesEmail)
+
+    let palavrasCurso = curso.split("")
+    console.log(palavrasCurso)
+
+    
+    let frutas = ["Maçã", "Banana", "Uva"]
+    console.log(frutas.join(" - "))
+    console.log(frutas.join(", "))
+    console.log(frutas.join(" "))
+
+  
+    console.log(nome.slice(0, 3))      
+    console.log(email.slice(0, 6))   
+    console.log(cidade.slice(-5))    
+
+   
+    let usuario = "   Manups   "
+    console.log(usuario)
+    console.log(usuario.trim())
+
+    
+    console.log(nome.substring(0, 3))     
+    console.log(cidade.substring(4, 8))    
+</script>
