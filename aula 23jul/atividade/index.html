@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agente do Tempo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="stripes"></div>
+
+<header class="topbar">
+  <span class="topbar__patch">🧵</span>
+  <h1 class="topbar__title">Agente do Tempo</h1>
+  <span class="topbar__patch">🪡</span>
+</header>
+
+<main class="board">
+
+  <!-- Cartão de hoje, no estilo do widget de calendário vermelho -->
+  <section class="card card--today rotate-a">
+    <div class="today__left">
+      <span class="today__weekday" id="hoje-dia-semana">SEX</span>
+      <span class="today__num" id="hoje-numero">2</span>
+    </div>
+    <div class="today__right">
+      <span class="today__month" id="hoje-mes-ano">Janeiro</span>
+      <div class="today__clock" id="hoje-relogio">00:00:00</div>
+      <div class="today__grid">
+        <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+      </div>
+      <div class="today__dates" id="hoje-mini-calendario"></div>
+    </div>
+  </section>
+
+  <div class="board__grid">
+
+    <!-- Formulário de nascimento -->
+    <section class="card card--birth rotate-b">
+      <span class="card__icon">🐞</span>
+      <h2 class="card__title">Minha data de nascimento</h2>
+      <label class="field">
+        <span>Dia</span>
+        <input type="number" id="nasc-dia" min="1" max="31" placeholder="DD">
+      </label>
+      <label class="field">
+        <span>Mês</span>
+        <input type="number" id="nasc-mes" min="1" max="12" placeholder="MM">
+      </label>
+      <label class="field">
+        <span>Ano</span>
+        <input type="number" id="nasc-ano" min="1900" max="2026" placeholder="AAAA">
+      </label>
+      <button id="btn-calcular" class="stitch-btn">Calcular idade</button>
+    </section>
+
+    <!-- Resultado da idade -->
+    <section class="card card--age rotate-c">
+      <span class="card__icon">🐛</span>
+      <h2 class="card__title">Minha idade</h2>
+      <div class="age__big" id="idade-anos">--</div>
+      <div class="age__sub" id="idade-meses-dias">anos, meses e dias</div>
+      <div class="age__grid" id="idade-detalhe">
+        <div><strong id="idade-dias-total">0</strong><span>dias</span></div>
+        <div><strong id="idade-horas-total">0</strong><span>horas</span></div>
+        <div><strong id="idade-min-total">0</strong><span>minutos</span></div>
+        <div><strong id="idade-seg-total">0</strong><span>segundos</span></div>
+      </div>
+    </section>
+
+    <!-- Próximo aniversário -->
+    <section class="card card--birthday rotate-a">
+      <span class="card__icon">🍎</span>
+      <h2 class="card__title">Próximo aniversário</h2>
+      <div class="countdown" id="aniversario-contagem">
+        <div><strong id="an-dias">--</strong><span>dias</span></div>
+        <div><strong id="an-horas">--</strong><span>horas</span></div>
+        <div><strong id="an-min">--</strong><span>min</span></div>
+        <div><strong id="an-seg">--</strong><span>seg</span></div>
+      </div>
+      <p class="card__hint" id="aniversario-texto">Preencha sua data de nascimento acima</p>
+    </section>
+
+    <!-- Contagem regressiva livre, para qualquer data escolhida -->
+    <section class="card card--countdown rotate-b">
+      <span class="card__icon">⏳</span>
+      <h2 class="card__title">Contagem regressiva</h2>
+      <label class="field field--stack">
+        <span>Data e hora do evento</span>
+        <input type="datetime-local" id="cd-alvo-input">
+      </label>
+      <button id="btn-iniciar-contagem" class="stitch-btn">Iniciar contagem</button>
+      <div class="countdown" id="cd-contagem">
+        <div><strong id="cd-dias">--</strong><span>dias</span></div>
+        <div><strong id="cd-horas">--</strong><span>horas</span></div>
+        <div><strong id="cd-min">--</strong><span>min</span></div>
+        <div><strong id="cd-seg">--</strong><span>seg</span></div>
+      </div>
+      <p class="card__hint" id="cd-texto">Escolha uma data e clique em iniciar</p>
+    </section>
+
+  </div>
+
+  <!-- Datas especiais -->
+  <section class="card card--special rotate-b">
+    <span class="card__icon">🐒</span>
+    <h2 class="card__title">Datas especiais</h2>
+    <form id="form-especial" class="special__form">
+      <input type="text" id="especial-nome" placeholder="Nome da data" required>
+      <input type="date" id="especial-data" required>
+      <button type="submit" class="stitch-btn stitch-btn--small">Adicionar</button>
+    </form>
+    <ul class="special__list" id="lista-especiais"></ul>
+  </section>
+
+</main>
+
+<footer class="dock">
+  <span class="dock__patch">📅</span>
+  <span class="dock__patch">⏳</span>
+  <span class="dock__patch">🎂</span>
+  <span class="dock__patch">✂️</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
